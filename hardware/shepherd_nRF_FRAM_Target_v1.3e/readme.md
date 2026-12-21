@@ -309,7 +309,7 @@ sudo shepherd-sheep run /etc/shepherd/target_device_test3.yaml
   - current 40 Pin target-connector has two NC pins left
 - allow [using internal switching regulator from nRF to lower power-consumption](https://github.com/nes-lab/shepherd-targets/issues/42)
   - current firmware is forward-compatible (but newer not backward-compat)
-  - add L 10uH & 15nH from DCC to DEC4 (1V3) and 1uF & 47nF to GND
+  - add L 10uH & 15nH from DCC to DEC4 (1V3) and 1uF & 47nF to GND (schematic of config 4,5,7)
   - ~~HV add L 10uH from DCCH to VDD, remove connection between VDDH to VDD~~
   - DK uses both, but MSP, RTC & NRF-VL limit voltage to max 3.8 V
   - contra HV: current design directly connects HV- & LV-input
@@ -321,6 +321,18 @@ sudo shepherd-sheep run /etc/shepherd/target_device_test3.yaml
 - remove Copper below edge connector (if it stays)
   - the connector should get a chamfer (as it breaks the expensive connector)
   - alternative: switch to FPC or FFC, as it is cheaper
+- bridge to panel should be moved away from BGA
+- holes on panel can be 3.2 mm for stencil printer
+- QR Code can now be directly created in Altium
+- perforated breaking lines on panels (outer extension of milled line)
+- bridge to panel can be thinner -> from 2.2 to 1.9 mm
+- pin 1 marking bigger on ICs
+- move LED away from SMA
+- is there a paste-pad under the TS5A?
+- document power-draw - target with RAM, without RAM, shutoff with wakeup-irq (or internal low-energy-timer) -> maybe Riotee has something
+
+Deferred:
+
 - replace edge-connector with flex connector? (FPC or FCC / FFC)
   - contra: current setup is rigid and easy to transport without a case
   - pro: freely position targets in case
@@ -340,18 +352,11 @@ sudo shepherd-sheep run /etc/shepherd/target_device_test3.yaml
   - needs 3 additional pins on target-port
 - BGA without paste? MSP-failure-rate stays ~ 20 %
   - low temp paste is harder to control - does not wet as good and needs manual fixes (almost on every PCB)
-- bridge to panel should be moved away from BGA
-- holes on panel can be 3.2 mm for stencil printer
-- QR Code can now be directly created in Altium
-- perforated breaking lines on panels (extension of milled line)
-- bridge to panel can be thinner
-- move LED away from SMA
-- pin 1 marking bigger on ICs
-- is there a paste-pad under the TS5A?
 - to discuss
-  - cut ties to Riotee and default to reset-pin from DK?
-  - ditch FRAM / MSP? use FM24C64B? <http://www.cypress.com/file/41651/download>
-  - ditch RTC?
+  - cut ties to Riotee and default to reset-pin from DK? sounds good
+  - ~~ditch FRAM / MSP? use FM24C64B?~~ <http://www.cypress.com/file/41651/download>
+  - ~~ditch RTC?~~
+  - next gen: nRF54, stm
 
 TODO:
 
