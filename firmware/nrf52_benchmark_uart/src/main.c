@@ -44,7 +44,7 @@ int main(void)
     timer_init();
 
     delay_ms(100);
-    printf("Unfinite Lorem ipsum Generator @ %d baud.\r\n", SHEPHERD_BAUDRATE);
+    printf("Infinite Lorem ipsum Generator @ %d baud.\r\n", SHEPHERD_BAUDRATE);
     delay_ms(100);
 
     while (1u)
